@@ -1,0 +1,36 @@
+# Core ML / Embedding
+# -----------------------------------------------------------------
+# Versions are pinned to avoid the known incompatibility where newer
+# huggingface_hub (>=0.24) removed the `cached_download` function
+# that sentence-transformers 2.2.2 depends on.  Pinning
+# huggingface_hub==0.23.5 keeps `cached_download` available while
+# satisfying transformers 4.36.2 (which needs >=0.19.3).
+# -----------------------------------------------------------------
+sentence-transformers==2.2.2
+transformers==4.36.2
+huggingface_hub==0.23.5
+torch>=2.0.0
+
+# Vector search (ANN) – use faiss-cpu for laptop-friendly runs;
+# if installation fails the code falls back to brute-force NumPy search.
+faiss-cpu
+
+# Numerical / Scientific
+numpy
+scikit-learn
+
+# Web framework
+fastapi
+uvicorn[standard]
+pydantic
+
+# HTTP client (used by experiment script)
+httpx
+
+# Testing
+pytest
+pytest-asyncio
+
+# Utilities
+tqdm
+joblib
